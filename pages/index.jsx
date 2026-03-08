@@ -2,27 +2,27 @@ import { useState, useEffect, useCallback } from "react";
 
 // ─── CONSTANTS ───────────────────────────────────────────────────────────────
 const USERS = [
-  { id: 1, name: "El Dueño", role: "admin", pin: "1234", avatar: "👑", color: "#C9A84C" },
-  { id: 2, name: "Barbero", role: "user",  pin: "5678", avatar: "✂️", color: "#6B9EFF" },
+  { id: 1, name: "El Dueño", role: "admin", pin: "1234", avatar: "", color: "#C9A84C" },
+  { id: 2, name: "Barbero", role: "user",  pin: "5678", avatar: "", color: "#6B9EFF" },
 ];
 
 const SERVICES = [
-  { id: "corte",  name: "Corte",       price: 5000, icon: "💈", commission: 0.5 },
-  { id: "barba",  name: "Barba",       price: 3000, icon: "🪒", commission: 0.5 },
-  { id: "combo",  name: "Combo",       price: 7500, icon: "⚡", commission: 0.5 },
-  { id: "lavado", name: "Lavado",      price: 2000, icon: "🚿", commission: 0.4 },
-  { id: "tinte",  name: "Tinte",       price: 8000, icon: "🎨", commission: 0.45 },
+  { id: "corte",  name: "Corte",       price: 50000, icon: "", commission: 0.5 },
+  { id: "barba",  name: "Barba",       price: 30000, icon: "", commission: 0.5 },
+  { id: "combo",  name: "Combo",       price: 80000, icon: "", commission: 0.5 },
+  { id: "lavado", name: "Lavado",      price: 20000, icon: "", commission: 0.4 },
+  { id: "ceja",  name: "Ceja",       price: 15000, icon: "", commission: 0.45 },
 ];
 
 const PAYMENT_METHODS = [
-  { id: "efectivo",      name: "Efectivo",      icon: "💵" },
-  { id: "transferencia", name: "Transferencia", icon: "📲" },
+  { id: "efectivo",      name: "Efectivo",      icon: "" },
+  { id: "transferencia", name: "Transferencia", icon: "" },
 ];
 
 const EXPENSE_CATEGORIES = [
-  { id: "insumos",  name: "Insumos",  icon: "🧴" },
-  { id: "limpieza", name: "Limpieza", icon: "🧹" },
-  { id: "otros",    name: "Otros",    icon: "📦" },
+  { id: "insumos",  name: "Insumos",  icon: "" },
+  { id: "limpieza", name: "Limpieza", icon: "" },
+  { id: "otros",    name: "Otros",    icon: "" },
 ];
 
 const fmt = (n) => new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(n);
@@ -89,8 +89,8 @@ function LoginScreen({ onLogin }) {
     }}>
       {/* Logo */}
       <div style={{ textAlign: "center", marginBottom: 40 }}>
-        <div style={{ fontSize: 48, marginBottom: 8 }}>💈</div>
-        <div style={{ fontSize: 28, fontWeight: 700, color: "#C9A84C", letterSpacing: 4, textTransform: "uppercase" }}>BarberFlow</div>
+        <div style={{ fontSize: 48, marginBottom: 8 }}></div>
+        <div style={{ fontSize: 28, fontWeight: 700, color: "#C9A84C", letterSpacing: 4, textTransform: "uppercase" }}>GABRIEL</div>
         <div style={{ fontSize: 12, color: "#555", letterSpacing: 3, marginTop: 4 }}>GESTIÓN PREMIUM</div>
       </div>
 
@@ -500,7 +500,7 @@ function ExpensesScreen({ user, expenses, onAddExpense }) {
 
         <div style={{ display: "flex", gap: 10 }}>
           <input type="number" value={amount} onChange={e => setAmount(e.target.value)}
-            placeholder="Monto $" style={{
+            placeholder="Monto ₲" style={{
               flex: 1, padding: "14px", borderRadius: 12,
               background: "#1a1a1a", border: "1px solid #2a2a2a",
               color: "#ddd", fontSize: 14, outline: "none",
@@ -577,11 +577,11 @@ function generateReport(sales, expenses, users) {
   let msg = `💈 *CIERRE DE CAJA - BARBERFLOW*\n`;
   msg += `📅 ${dateStr}\n\n`;
   msg += `━━━━━━━━━━━━━━━━━━━\n`;
-  msg += `💰 *INGRESOS TOTALES:* $${totalIncome.toLocaleString("es-AR")}\n`;
-  msg += `   💵 Efectivo: $${cash.toLocaleString("es-AR")}\n`;
-  msg += `   📲 Transferencia: $${transfer.toLocaleString("es-AR")}\n`;
-  msg += `🧾 *GASTOS:* $${totalExpenses.toLocaleString("es-AR")}\n`;
-  msg += `✅ *NETO FINAL:* $${net.toLocaleString("es-AR")}\n\n`;
+  msg += ` *INGRESOS TOTALES:* $${totalIncome.toLocaleString("es-AR")}\n`;
+  msg += `    Efectivo: $${cash.toLocaleString("es-AR")}\n`;
+  msg += `    Transferencia: $${transfer.toLocaleString("es-AR")}\n`;
+  msg += ` *GASTOS:* $${totalExpenses.toLocaleString("es-AR")}\n`;
+  msg += ` *NETO FINAL:* $${net.toLocaleString("es-AR")}\n\n`;
   msg += `━━━━━━━━━━━━━━━━━━━\n`;
   msg += `👥 *POR BARBERO:*\n`;
   byBarber.forEach(b => {
@@ -589,8 +589,8 @@ function generateReport(sales, expenses, users) {
     msg += `  Comisión: $${b.comm.toLocaleString("es-AR")}\n`;
   });
   msg += `\n━━━━━━━━━━━━━━━━━━━\n`;
-  msg += `✂️ Total servicios: ${sales.length}\n`;
-  msg += `_Generado con BarberFlow_ 💈`;
+  msg += ` Total servicios: ${sales.length}\n`;
+  msg += `_Generado con BarberFlow_ `;
 
   return msg;
 }
